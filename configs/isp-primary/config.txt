@@ -1,0 +1,17 @@
+# ISP-PRIMARY (FRR-Lab)
+hostname ISP-PRIMARY
+interface eth0
+ ip address 203.0.113.1/30
+ description Link-to-FW-HQ-WAN-PRI
+interface eth1
+ ip address 198.51.100.1/30
+ description Link-to-FW-BRANCH-WAN-PRI
+interface eth2
+ ip address 192.0.2.1/24
+ description Link-to-EXT-CLIENT-Internet
+interface eth3
+ ip address 100.64.0.1/30
+ description Transit-to-ISP-BACKUP
+ip route 203.0.113.4/30 100.64.0.2
+ip route 198.51.100.4/30 100.64.0.2
+# Note: 203.0.113.0/30 and 198.51.100.0/30 are isolated on ISP-PRIMARY so vti0 never leaks over ISP-BACKUP.

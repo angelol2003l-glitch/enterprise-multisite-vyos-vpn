@@ -1,0 +1,12 @@
+# ISP-BACKUP (FRR-Lab)
+hostname ISP-BACKUP
+interface eth0
+ ip address 203.0.113.5/30
+ description Link-to-FW-HQ-WAN-BKP
+interface eth1
+ ip address 198.51.100.5/30
+ description Link-to-FW-BRANCH-WAN-BKP
+interface eth2
+ ip address 100.64.0.2/30
+ description Transit-to-ISP-PRIMARY
+ip route 192.0.2.0/24 100.64.0.1
