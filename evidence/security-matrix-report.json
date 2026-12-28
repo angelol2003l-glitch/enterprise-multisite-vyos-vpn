@@ -1,0 +1,213 @@
+{
+  "timestamp": "2026-12-28T02:38:51.149317+00:00",
+  "project": "multisite-vyos-vpn",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "guest_route_absent_on_hq": true,
+    "syslog_lines_captured": 27
+  },
+  "results": [
+    {
+      "id": "T01",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "HQ-SRV:8080",
+      "description": "HTTP App interno",
+      "detail": "HQ-SRV App OK (10.10.20.10:8080)"
+    },
+    {
+      "id": "T02",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "HQ-DMZ:80",
+      "description": "Portal web DMZ",
+      "detail": "HQ-DMZ Public Web Portal OK (10.10.30.10:80)"
+    },
+    {
+      "id": "T03",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "EXT-CLIENT:80",
+      "description": "Salida Internet SNAT HQ (203.0.113.2)",
+      "detail": "EXT-WEB OK (192.0.2.10:80) | observed_client_ip=203.0.113.2"
+    },
+    {
+      "id": "T04",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-MGMT",
+      "destination": "HQ-SRV:22",
+      "description": "SSH administrativo interno",
+      "detail": "SSH-2.0-OpenSSH_9.6 HQ-SRV-ADMIN"
+    },
+    {
+      "id": "T05",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-MGMT",
+      "destination": "FW-HQ:22",
+      "description": "SSH firewall HQ local",
+      "detail": "SSH-2.0-OpenSSH_9.2p1"
+    },
+    {
+      "id": "T06",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "HQ-MGMT",
+      "destination": "FW-BRANCH:22",
+      "description": "SSH firewall Branch por VPN",
+      "detail": "SSH-2.0-OpenSSH_9.2p1"
+    },
+    {
+      "id": "T07",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "EXT-CLIENT",
+      "destination": "203.0.113.2:80",
+      "description": "DNAT entrante hacia HQ-DMZ",
+      "detail": "HQ-DMZ Public Web Portal OK (10.10.30.10:80)"
+    },
+    {
+      "id": "T08",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "BR-USER",
+      "destination": "HQ-SRV:8080/5432",
+      "description": "App y DB remota por IPsec VTI",
+      "detail": "HTTP=True DB=True (HQ-DB-READY (PostgreSQL mock 10.10.20.10:5432))"
+    },
+    {
+      "id": "T09",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "BR-USER",
+      "destination": "HQ-DMZ:80",
+      "description": "Portal DMZ remoto por IPsec",
+      "detail": "HQ-DMZ Public Web Portal OK (10.10.30.10:80)"
+    },
+    {
+      "id": "T10",
+      "expected": "PERMIT",
+      "actual": "PERMIT",
+      "passed": true,
+      "source": "BR-GUEST",
+      "destination": "EXT-CLIENT:80",
+      "description": "Internet aislado Guest SNAT (198.51.100.2)",
+      "detail": "EXT-WEB OK (192.0.2.10:80) | observed_client_ip=198.51.100.2"
+    },
+    {
+      "id": "T11",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "HQ-SRV:22",
+      "description": "SSH bloqueado desde VLAN Usuarios",
+      "detail": "__CLOSED__"
+    },
+    {
+      "id": "T12",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "HQ-SRV:5432",
+      "description": "DB directa bloqueada desde HQ-USER",
+      "detail": "__CLOSED__"
+    },
+    {
+      "id": "T13",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "HQ-USER",
+      "destination": "HQ-MGMT (ICMP)",
+      "description": "Aislamiento plano de gestion",
+      "detail": "100% packet loss"
+    },
+    {
+      "id": "T14",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "HQ-DMZ",
+      "destination": "HQ-SRV:8080",
+      "description": "Bloqueo movimiento lateral DMZ->SRV",
+      "detail": "__CLOSED__"
+    },
+    {
+      "id": "T15",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "HQ-DMZ",
+      "destination": "HQ-USER (ICMP)",
+      "description": "Bloqueo movimiento lateral DMZ->USER",
+      "detail": "100% packet loss"
+    },
+    {
+      "id": "T16",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "EXT-CLIENT",
+      "destination": "203.0.113.2:22",
+      "description": "SSH externo bloqueado en WAN HQ",
+      "detail": "__CLOSED__"
+    },
+    {
+      "id": "T17",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "BR-USER",
+      "destination": "HQ-USER (ICMP)",
+      "description": "Aislamiento estaciones entre sedes",
+      "detail": "100% packet loss"
+    },
+    {
+      "id": "T18",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "BR-USER",
+      "destination": "FW-BRANCH:22",
+      "description": "SSH local bloqueado desde BR-USER",
+      "detail": "__CLOSED__"
+    },
+    {
+      "id": "T19",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "BR-GUEST",
+      "destination": "BR-USER (ICMP)",
+      "description": "Aislamiento Guest->Branch LAN",
+      "detail": "100% packet loss"
+    },
+    {
+      "id": "T20",
+      "expected": "DENY",
+      "actual": "DENY",
+      "passed": true,
+      "source": "BR-GUEST",
+      "destination": "HQ-SRV:8080",
+      "description": "Aislamiento Guest->VPN/HQ",
+      "detail": "__CLOSED__"
+    }
+  ]
+}
