@@ -1,0 +1,27 @@
+name: Validate Lab Configs
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run lab configuration validator
+        run: |
+          if [ -f "evidence/security-matrix-report.json" ]; then
+            python scripts/validate_configs.py --strict
+          else
+            python scripts/validate_configs.py
+          fi
