@@ -1,0 +1,96 @@
+Frame 1: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 27, 2026 21:40:42.403620000 Hora est. Pacífico, Sudamérica
+    UTC Arrival Time: Dec 28, 2026 02:40:42.403620000 UTC
+    Epoch Arrival Time: 1798425642.403620000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:esp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 02:42:d5:82:11:00 (02:42:d5:82:11:00), Dst: 0c:b4:e1:4f:00:00 (0c:b4:e1:4f:00:00)
+    Destination: 0c:b4:e1:4f:00:00 (0c:b4:e1:4f:00:00)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 02:42:d5:82:11:00 (02:42:d5:82:11:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 198.51.100.2, Dst: 203.0.113.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0xc0 (DSCP: CS6, ECN: Not-ECT)
+        1100 00.. = Differentiated Services Codepoint: Class Selector 6 (48)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0x0000 (0)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 63
+    Protocol: Encap Security Payload (50)
+    Header Checksum: 0xd467 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 198.51.100.2
+    Destination Address: 203.0.113.2
+    [Stream index: 0]
+Encapsulating Security Payload
+    ESP SPI: 0xc0f8b3d5 (3237524437)
+    ESP Sequence: 1599
+
+Frame 2: Packet, 122 bytes on wire (976 bits), 122 bytes captured (976 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec 27, 2026 21:40:42.525541000 Hora est. Pacífico, Sudamérica
+    UTC Arrival Time: Dec 28, 2026 02:40:42.525541000 UTC
+    Epoch Arrival Time: 1798425642.525541000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 121.921000 milliseconds]
+    [Time delta from previous displayed frame: 121.921000 milliseconds]
+    [Time since reference or first frame: 121.921000 milliseconds]
+    Frame Number: 2
+    Frame Length: 122 bytes (976 bits)
+    Capture Length: 122 bytes (976 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:esp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 0c:b4:e1:4f:00:00 (0c:b4:e1:4f:00:00), Dst: 02:42:d5:82:11:00 (02:42:d5:82:11:00)
+    Destination: 02:42:d5:82:11:00 (02:42:d5:82:11:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 0c:b4:e1:4f:00:00 (0c:b4:e1:4f:00:00)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 203.0.113.2, Dst: 198.51.100.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0xc0 (DSCP: CS6, ECN: Not-ECT)
+        1100 00.. = Differentiated Services Codepoint: Class Selector 6 (48)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 108
+    Identification: 0x0000 (0)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: Encap Security Payload (50)
+    Header Checksum: 0xd367 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 203.0.113.2
+    Destination Address: 198.51.100.2
+    [Stream index: 0]
+Encapsulating Security Payload
+    ESP SPI: 0xc7508a91 (3343944337)
+    ESP Sequence: 1600
+
